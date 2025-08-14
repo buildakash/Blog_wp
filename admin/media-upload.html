@@ -1,0 +1,430 @@
+<!-- /admin/media-upload.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Media - WordPress Admin</title>
+    <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+    <div class="wp-admin">
+        <!-- Admin Bar -->
+        <div class="wp-admin-bar">
+            <div>
+                <a href="../">← Visit Site</a>
+            </div>
+            <div>
+                <span>Welcome, Admin</span>
+                <a href="#" style="margin-left: 16px;">Log Out</a>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <nav class="wp-admin-sidebar">
+            <div class="wp-admin-logo">
+                <a href="dashboard.html">WordPress</a>
+            </div>
+            <ul class="wp-admin-menu">
+                <li><a href="dashboard.html"><span class="dashicons">📊</span>Dashboard</a></li>
+                <li><a href="posts-list.html"><span class="dashicons">📝</span>Posts</a></li>
+                <li><a href="media-library.html" class="active"><span class="dashicons">🖼️</span>Media</a></li>
+                <li><a href="pages-list.html"><span class="dashicons">📄</span>Pages</a></li>
+                <li><a href="comments.html"><span class="dashicons">💬</span>Comments</a></li>
+                <li><a href="appearance-menus.html"><span class="dashicons">🎨</span>Appearance</a></li>
+                <li><a href="users-list.html"><span class="dashicons">👥</span>Users</a></li>
+                <li><a href="#"><span class="dashicons">🔧</span>Tools</a></li>
+                <li><a href="settings-general.html"><span class="dashicons">⚙️</span>Settings</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="wp-admin-content">
+            <div class="wp-breadcrumbs">
+                <a href="dashboard.html">Dashboard</a> / <a href="media-library.html">Media</a> / Upload New Media
+            </div>
+
+            <header class="wp-admin-header">
+                <h1 class="wp-admin-title">Upload New Media</h1>
+                <div class="wp-admin-actions">
+                    <a href="media-library.html" class="wp-button">← Back to Library</a>
+                </div>
+            </header>
+
+            <!-- Upload Area -->
+            <div class="wp-panel">
+                <div class="wp-panel-content">
+                    <div class="wp-upload-area" id="upload-area">
+                        <div style="text-align: center;">
+                            <div style="font-size: 48px; margin-bottom: 16px; color: var(--wp-admin-text-light);">📁</div>
+                            <h3 style="margin: 0 0 8px; font-size: 18px; color: var(--wp-admin-text);">Drop files here to upload</h3>
+                            <p style="margin: 0 0 16px; color: var(--wp-admin-text-light);">or</p>
+                            <button type="button" class="wp-button-primary" id="select-files-btn">Select Files</button>
+                            <input type="file" id="file-input" multiple accept="image/*,video/*,audio/*,.pdf,.doc,.docx" style="display: none;">
+                        </div>
+                        <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--wp-admin-border-light); text-align: center;">
+                            <p style="margin: 0; font-size: 13px; color: var(--wp-admin-text-light);">
+                                <strong>Maximum upload file size:</strong> 64 MB<br>
+                                <strong>Allowed file types:</strong> jpg, jpeg, png, gif, svg, pdf, doc, docx, mp4, mp3, wav
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upload Queue -->
+            <div id="upload-queue" style="display: none;">
+                <div class="wp-panel">
+                    <div class="wp-panel-header">Upload Progress</div>
+                    <div class="wp-panel-content">
+                        <div id="upload-items"></div>
+                        <div style="margin-top: 16px; display: flex; gap: 8px; justify-content: flex-end;">
+                            <button type="button" id="cancel-uploads" class="wp-button">Cancel All</button>
+                            <button type="button" id="start-uploads" class="wp-button-primary">Start Upload</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recently Uploaded -->
+            <div id="recent-uploads" style="display: none;">
+                <div class="wp-panel">
+                    <div class="wp-panel-header" style="display: flex; justify-content: space-between; align-items: center;">
+                        <span>Recently Uploaded</span>
+                        <a href="media-library.html" class="wp-button wp-button-small">View All Media</a>
+                    </div>
+                    <div class="wp-panel-content">
+                        <div id="recent-items" class="wp-media-grid" style="grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));">
+                            <!-- Recently uploaded items will be added here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upload Tips -->
+            <div class="wp-panel">
+                <div class="wp-panel-header">Upload Tips</div>
+                <div class="wp-panel-content">
+                    <ul style="margin: 0; padding-left: 20px; line-height: 1.6;">
+                        <li>For best performance, keep image files under 1 MB when possible.</li>
+                        <li>Use JPEG for photographs and PNG for graphics with transparency.</li>
+                        <li>Optimize images before uploading to improve site loading times.</li>
+                        <li>Add descriptive filenames for better SEO and organization.</li>
+                        <li>Large video files are better hosted on external services like YouTube or Vimeo.</li>
+                        <li>PDFs and documents will be available for download to site visitors.</li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="assets/js/admin.js"></script>
+    <script>
+        // File upload functionality
+        const uploadArea = document.getElementById('upload-area');
+        const fileInput = document.getElementById('file-input');
+        const selectFilesBtn = document.getElementById('select-files-btn');
+        const uploadQueue = document.getElementById('upload-queue');
+        const uploadItems = document.getElementById('upload-items');
+        const startUploadsBtn = document.getElementById('start-uploads');
+        const cancelUploadsBtn = document.getElementById('cancel-uploads');
+        const recentUploads = document.getElementById('recent-uploads');
+        const recentItems = document.getElementById('recent-items');
+
+        let selectedFiles = [];
+        let uploadedFiles = [];
+
+        // File selection
+        selectFilesBtn.addEventListener('click', function() {
+            fileInput.click();
+        });
+
+        fileInput.addEventListener('change', function() {
+            handleFiles(this.files);
+        });
+
+        // Drag and drop
+        uploadArea.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            this.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', function(e) {
+            e.preventDefault();
+            this.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', function(e) {
+            e.preventDefault();
+            this.classList.remove('dragover');
+            handleFiles(e.dataTransfer.files);
+        });
+
+        // Handle selected files
+        function handleFiles(files) {
+            selectedFiles = Array.from(files);
+            displayUploadQueue();
+        }
+
+        // Display upload queue
+        function displayUploadQueue() {
+            if (selectedFiles.length === 0) {
+                uploadQueue.style.display = 'none';
+                return;
+            }
+
+            uploadQueue.style.display = 'block';
+            uploadItems.innerHTML = '';
+
+            selectedFiles.forEach((file, index) => {
+                const item = createUploadItem(file, index);
+                uploadItems.appendChild(item);
+            });
+        }
+
+        // Create upload item
+        function createUploadItem(file, index) {
+            const item = document.createElement('div');
+            item.className = 'upload-item';
+            item.style.cssText = `
+                display: grid;
+                grid-template-columns: 60px 1fr auto;
+                gap: 12px;
+                align-items: center;
+                padding: 12px;
+                border: 1px solid var(--wp-admin-border-light);
+                margin-bottom: 8px;
+                background: #fff;
+            `;
+
+            // File preview
+            const preview = document.createElement('div');
+            preview.style.cssText = `
+                width: 60px;
+                height: 45px;
+                background: var(--wp-admin-border-light);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 3px;
+                overflow: hidden;
+            `;
+
+            if (file.type.startsWith('image/')) {
+                const img = document.createElement('img');
+                img.style.cssText = 'width: 100%; height: 100%; object-fit: cover;';
+                img.src = URL.createObjectURL(file);
+                preview.appendChild(img);
+            } else if (file.type.startsWith('video/')) {
+                preview.innerHTML = '🎬';
+                preview.style.fontSize = '20px';
+            } else if (file.type.startsWith('audio/')) {
+                preview.innerHTML = '🎵';
+                preview.style.fontSize = '20px';
+            } else {
+                preview.innerHTML = '📄';
+                preview.style.fontSize = '20px';
+            }
+
+            // File info
+            const info = document.createElement('div');
+            info.innerHTML = `
+                <div style="font-weight: 600; margin-bottom: 4px;">${file.name}</div>
+                <div style="font-size: 12px; color: var(--wp-admin-text-light);">
+                    ${formatFileSize(file.size)} • ${file.type || 'Unknown type'}
+                </div>
+                <div class="upload-progress" style="margin-top: 8px; display: none;">
+                    <div style="background: var(--wp-admin-border); height: 4px; border-radius: 2px; overflow: hidden;">
+                        <div class="progress-bar" style="background: var(--wp-admin-primary); height: 100%; width: 0%; transition: width 0.3s ease;"></div>
+                    </div>
+                    <div class="progress-text" style="font-size: 11px; color: var(--wp-admin-text-light); margin-top: 4px;">Preparing...</div>
+                </div>
+            `;
+
+            // Remove button
+            const removeBtn = document.createElement('button');
+            removeBtn.type = 'button';
+            removeBtn.className = 'wp-button wp-button-small';
+            removeBtn.textContent = 'Remove';
+            removeBtn.style.background = 'var(--wp-admin-error)';
+            removeBtn.style.color = 'white';
+            removeBtn.addEventListener('click', function() {
+                selectedFiles.splice(index, 1);
+                displayUploadQueue();
+            });
+
+            item.appendChild(preview);
+            item.appendChild(info);
+            item.appendChild(removeBtn);
+
+            return item;
+        }
+
+        // Format file size
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        // Start uploads
+        startUploadsBtn.addEventListener('click', function() {
+            if (selectedFiles.length === 0) return;
+
+            this.disabled = true;
+            this.textContent = 'Uploading...';
+            
+            selectedFiles.forEach((file, index) => {
+                uploadFile(file, index);
+            });
+        });
+
+        // Upload individual file
+        function uploadFile(file, index) {
+            const uploadItems = document.querySelectorAll('.upload-item');
+            const item = uploadItems[index];
+            const progressContainer = item.querySelector('.upload-progress');
+            const progressBar = item.querySelector('.progress-bar');
+            const progressText = item.querySelector('.progress-text');
+            const removeBtn = item.querySelector('button');
+
+            // Show progress
+            progressContainer.style.display = 'block';
+            removeBtn.style.display = 'none';
+
+            // Simulate upload progress
+            let progress = 0;
+            const interval = setInterval(function() {
+                progress += Math.random() * 15;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                    
+                    progressText.textContent = 'Upload complete!';
+                    progressText.style.color = 'var(--wp-admin-success)';
+                    
+                    // Add to uploaded files
+                    uploadedFiles.push({
+                        name: file.name,
+                        size: file.size,
+                        type: file.type,
+                        url: URL.createObjectURL(file),
+                        uploadDate: new Date().toISOString()
+                    });
+                    
+                    // Update recent uploads
+                    updateRecentUploads();
+                    
+                    // Check if all uploads are complete
+                    if (uploadedFiles.length === selectedFiles.length) {
+                        setTimeout(function() {
+                            WPAdmin.showToast(`Successfully uploaded ${uploadedFiles.length} files!`, 'success');
+                            resetUploadForm();
+                        }, 500);
+                    }
+                } else {
+                    progressText.textContent = `Uploading... ${Math.round(progress)}%`;
+                }
+                
+                progressBar.style.width = progress + '%';
+            }, 200);
+        }
+
+        // Update recent uploads display
+        function updateRecentUploads() {
+            if (uploadedFiles.length === 0) {
+                recentUploads.style.display = 'none';
+                return;
+            }
+
+            recentUploads.style.display = 'block';
+            recentItems.innerHTML = '';
+
+            // Show last 6 uploaded files
+            const recentFiles = uploadedFiles.slice(-6).reverse();
+            
+            recentFiles.forEach(file => {
+                const item = document.createElement('div');
+                item.className = 'wp-media-item';
+                item.style.cursor = 'pointer';
+                
+                let preview;
+                if (file.type.startsWith('image/')) {
+                    preview = `<img src="${file.url}" alt="${file.name}" style="width: 100%; height: 80px; object-fit: cover;">`;
+                } else if (file.type.startsWith('video/')) {
+                    preview = `<div style="width: 100%; height: 80px; background: #000; display: flex; align-items: center; justify-content: center; color: white; font-size: 20px;">🎬</div>`;
+                } else if (file.type.startsWith('audio/')) {
+                    preview = `<div style="width: 100%; height: 80px; background: #2ecc71; display: flex; align-items: center; justify-content: center; color: white; font-size: 20px;">🎵</div>`;
+                } else {
+                    preview = `<div style="width: 100%; height: 80px; background: #e74c3c; display: flex; align-items: center; justify-content: center; color: white; font-size: 20px;">📄</div>`;
+                }
+
+                item.innerHTML = `
+                    ${preview}
+                    <div class="filename" style="font-size: 12px; margin-top: 8px; word-break: break-word;">${file.name}</div>
+                    <div class="filesize" style="font-size: 11px; color: var(--wp-admin-text-light); margin-top: 4px;">${formatFileSize(file.size)}</div>
+                `;
+
+                item.addEventListener('click', function() {
+                    WPAdmin.showToast(`File details for ${file.name}. In a real implementation, this would open the media detail modal.`, 'info');
+                });
+
+                recentItems.appendChild(item);
+            });
+        }
+
+        // Reset upload form
+        function resetUploadForm() {
+            selectedFiles = [];
+            uploadQueue.style.display = 'none';
+            startUploadsBtn.disabled = false;
+            startUploadsBtn.textContent = 'Start Upload';
+            fileInput.value = '';
+        }
+
+        // Cancel uploads
+        cancelUploadsBtn.addEventListener('click', function() {
+            if (confirm('Are you sure you want to cancel all uploads?')) {
+                resetUploadForm();
+                WPAdmin.showToast('Upload cancelled.', 'info');
+            }
+        });
+
+        // Validate file types and sizes
+        function validateFile(file) {
+            const allowedTypes = [
+                'image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/svg+xml',
+                'application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                'video/mp4', 'audio/mpeg', 'audio/wav'
+            ];
+
+            const maxSize = 64 * 1024 * 1024; // 64 MB
+
+            if (!allowedTypes.includes(file.type)) {
+                WPAdmin.showToast(`File type not allowed: ${file.name}`, 'error');
+                return false;
+            }
+
+            if (file.size > maxSize) {
+                WPAdmin.showToast(`File too large: ${file.name} (max 64 MB)`, 'error');
+                return false;
+            }
+
+            return true;
+        }
+
+        // Override handleFiles to include validation
+        const originalHandleFiles = handleFiles;
+        handleFiles = function(files) {
+            const validFiles = Array.from(files).filter(validateFile);
+            if (validFiles.length !== files.length) {
+                WPAdmin.showToast(`${files.length - validFiles.length} files were rejected due to type or size restrictions.`, 'warning');
+            }
+            selectedFiles = validFiles;
+            displayUploadQueue();
+        };
+    </script>
+</body>
+</html>

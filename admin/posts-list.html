@@ -1,0 +1,459 @@
+<!-- /admin/posts-list.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Posts - WordPress Admin</title>
+    <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+    <div class="wp-admin">
+        <!-- Admin Bar -->
+        <div class="wp-admin-bar">
+            <div>
+                <a href="../">← Visit Site</a>
+            </div>
+            <div>
+                <span>Welcome, Admin</span>
+                <a href="#" style="margin-left: 16px;">Log Out</a>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <nav class="wp-admin-sidebar">
+            <div class="wp-admin-logo">
+                <a href="dashboard.html">WordPress</a>
+            </div>
+            <ul class="wp-admin-menu">
+                <li><a href="dashboard.html"><span class="dashicons">📊</span>Dashboard</a></li>
+                <li><a href="posts-list.html" class="active"><span class="dashicons">📝</span>Posts</a></li>
+                <li><a href="media-library.html"><span class="dashicons">🖼️</span>Media</a></li>
+                <li><a href="pages-list.html"><span class="dashicons">📄</span>Pages</a></li>
+                <li><a href="comments.html"><span class="dashicons">💬</span>Comments</a></li>
+                <li><a href="appearance-menus.html"><span class="dashicons">🎨</span>Appearance</a></li>
+                <li><a href="users-list.html"><span class="dashicons">👥</span>Users</a></li>
+                <li><a href="#"><span class="dashicons">🔧</span>Tools</a></li>
+                <li><a href="settings-general.html"><span class="dashicons">⚙️</span>Settings</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="wp-admin-content">
+            <div class="wp-breadcrumbs">
+                <a href="dashboard.html">Dashboard</a> / Posts
+            </div>
+
+            <header class="wp-admin-header">
+                <h1 class="wp-admin-title">Posts</h1>
+                <div class="wp-admin-actions">
+                    <a href="posts-new.html" class="wp-button-primary">Add New Post</a>
+                </div>
+            </header>
+
+            <!-- Filter Bar -->
+            <div class="wp-filter-bar">
+                <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+                    <!-- Bulk Actions -->
+                    <select id="bulk-action" class="wp-form-select">
+                        <option value="">Bulk Actions</option>
+                        <option value="delete">Move to Trash</option>
+                        <option value="draft">Change to Draft</option>
+                        <option value="publish">Publish</option>
+                    </select>
+                    <button type="button" id="apply-bulk-action" class="wp-button" disabled>Apply</button>
+
+                    <!-- Status Filter -->
+                    <select class="wp-form-select">
+                        <option value="">All Statuses</option>
+                        <option value="published">Published (8)</option>
+                        <option value="draft">Draft (3)</option>
+                        <option value="pending">Pending Review (2)</option>
+                        <option value="private">Private (1)</option>
+                    </select>
+
+                    <!-- Date Filter -->
+                    <select class="wp-form-select">
+                        <option value="">All Dates</option>
+                        <option value="2024-01">January 2024</option>
+                        <option value="2023-12">December 2023</option>
+                        <option value="2023-11">November 2023</option>
+                    </select>
+
+                    <!-- Category Filter -->
+                    <select class="wp-form-select">
+                        <option value="">All Categories</option>
+                        <option value="development">Development (5)</option>
+                        <option value="design">Design (3)</option>
+                        <option value="tutorials">Tutorials (6)</option>
+                        <option value="uncategorized">Uncategorized (0)</option>
+                    </select>
+                </div>
+
+                <div style="display: flex; gap: 8px; align-items: center;">
+                    <!-- Search -->
+                    <input type="search" placeholder="Search posts..." class="wp-form-input" style="min-width: 200px;">
+                    <button type="button" class="wp-button">Search Posts</button>
+                </div>
+            </div>
+
+            <!-- Status Links -->
+            <div style="margin-bottom: 16px; padding: 16px; background: var(--wp-admin-content-panel-bg); border: 1px solid var(--wp-admin-border);">
+                <div style="display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px;">
+                    <a href="#" style="color: var(--wp-admin-text); font-weight: 600; text-decoration: none;">All (14)</a>
+                    <a href="#" style="color: var(--wp-admin-primary); text-decoration: none;">Published (8)</a>
+                    <a href="#" style="color: var(--wp-admin-primary); text-decoration: none;">Draft (3)</a>
+                    <a href="#" style="color: var(--wp-admin-primary); text-decoration: none;">Pending Review (2)</a>
+                    <a href="#" style="color: var(--wp-admin-primary); text-decoration: none;">Private (1)</a>
+                    <span style="color: var(--wp-admin-text-light);">|</span>
+                    <a href="#" style="color: var(--wp-admin-error); text-decoration: none;">Trash (0)</a>
+                </div>
+            </div>
+
+            <!-- Posts Table -->
+            <table class="wp-list-table">
+                <thead>
+                    <tr>
+                        <th style="width: 40px;">
+                            <input type="checkbox" id="select-all">
+                        </th>
+                        <th class="sortable">Title</th>
+                        <th class="sortable" style="width: 120px;">Author</th>
+                        <th style="width: 140px;">Categories</th>
+                        <th style="width: 120px;">Tags</th>
+                        <th class="sortable" style="width: 80px; text-align: center;">Comments</th>
+                        <th class="sortable" style="width: 120px;">Date</th>
+                        <th style="width: 100px;">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><input type="checkbox" value="1"></td>
+                        <td>
+                            <div class="row-title">
+                                <a href="posts-new.html" style="font-weight: 600; color: var(--wp-admin-text); text-decoration: none;">Getting Started with WordPress Development</a>
+                            </div>
+                            <div class="row-actions">
+                                <a href="posts-new.html">Edit</a> |
+                                <a href="#" onclick="quickEdit(1)">Quick Edit</a> |
+                                <a href="#" class="delete">Trash</a> |
+                                <a href="#" target="_blank">View</a>
+                            </div>
+                        </td>
+                        <td><a href="users-list.html" style="color: var(--wp-admin-primary); text-decoration: none;">John Doe</a></td>
+                        <td>
+                            <a href="#" style="color: var(--wp-admin-primary); text-decoration: none; font-size: 12px;">Development</a>,
+                            <a href="#" style="color: var(--wp-admin-primary); text-decoration: none; font-size: 12px;">WordPress</a>
+                        </td>
+                        <td>
+                            <span style="font-size: 12px; color: var(--wp-admin-text-light);">wordpress, development, tutorial, beginner</span>
+                        </td>
+                        <td style="text-align: center;">
+                            <a href="comments.html" style="color: var(--wp-admin-primary); text-decoration: none;">5</a>
+                        </td>
+                        <td>
+                            <div style="font-size: 13px;">2024/01/15</div>
+                            <div style="font-size: 12px; color: var(--wp-admin-text-light);">Published</div>
+                        </td>
+                        <td><span class="wp-status published">Published</span></td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox" value="2"></td>
+                        <td>
+                            <div class="row-title">
+                                <a href="posts-new.html" style="font-weight: 600; color: var(--wp-admin-text); text-decoration: none;">Building Responsive Web Layouts</a>
+                            </div>
+                            <div class="row-actions">
+                                <a href="posts-new.html">Edit</a> |
+                                <a href="#" onclick="quickEdit(2)">Quick Edit</a> |
+                                <a href="#" class="delete">Trash</a> |
+                                <a href="#" target="_blank">View</a>
+                            </div>
+                        </td>
+                        <td><a href="users-list.html" style="color: var(--wp-admin-primary); text-decoration: none;">Jane Smith</a></td>
+                        <td>
+                            <a href="#" style="color: var(--wp-admin-primary); text-decoration: none; font-size: 12px;">Design</a>,
+                            <a href="#" style="color: var(--wp-admin-primary); text-decoration: none; font-size: 12px;">Tutorials</a>
+                        </td>
+                        <td>
+                            <span style="font-size: 12px; color: var(--wp-admin-text-light);">css, responsive, layout, design</span>
+                        </td>
+                        <td style="text-align: center;">
+                            <a href="comments.html" style="color: var(--wp-admin-primary); text-decoration: none;">12</a>
+                        </td>
+                        <td>
+                            <div style="font-size: 13px;">2024/01/14</div>
+                            <div style="font-size: 12px; color: var(--wp-admin-text-light);">Published</div>
+                        </td>
+                        <td><span class="wp-status published">Published</span></td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox" value="3"></td>
+                        <td>
+                            <div class="row-title">
+                                <a href="posts-new.html" style="font-weight: 600; color: var(--wp-admin-text); text-decoration: none;">JavaScript ES6 Features Guide</a>
+                            </div>
+                            <div class="row-actions">
+                                <a href="posts-new.html">Edit</a> |
+                                <a href="#" onclick="quickEdit(3)">Quick Edit</a> |
+                                <a href="#" class="delete">Trash</a> |
+                                <a href="#" target="_blank">View</a>
+                            </div>
+                        </td>
+                        <td><a href="users-list.html" style="color: var(--wp-admin-primary); text-decoration: none;">Mike Johnson</a></td>
+                        <td>
+                            <a href="#" style="color: var(--wp-admin-primary); text-decoration: none; font-size: 12px;">Development</a>
+                        </td>
+                        <td>
+                            <span style="font-size: 12px; color: var(--wp-admin-text-light);">javascript, es6, programming</span>
+                        </td>
+                        <td style="text-align: center;">
+                            <a href="comments.html" style="color: var(--wp-admin-primary); text-decoration: none;">8</a>
+                        </td>
+                        <td>
+                            <div style="font-size: 13px;">2024/01/13</div>
+                            <div style="font-size: 12px; color: var(--wp-admin-text-light);">Draft</div>
+                        </td>
+                        <td><span class="wp-status draft">Draft</span></td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox" value="4"></td>
+                        <td>
+                            <div class="row-title">
+                                <a href="posts-new.html" style="font-weight: 600; color: var(--wp-admin-text); text-decoration: none;">Database Optimization Techniques</a>
+                            </div>
+                            <div class="row-actions">
+                                <a href="posts-new.html">Edit</a> |
+                                <a href="#" onclick="quickEdit(4)">Quick Edit</a> |
+                                <a href="#" class="delete">Trash</a> |
+                                <a href="#" target="_blank">View</a>
+                            </div>
+                        </td>
+                        <td><a href="users-list.html" style="color: var(--wp-admin-primary); text-decoration: none;">Sarah Wilson</a></td>
+                        <td>
+                            <a href="#" style="color: var(--wp-admin-primary); text-decoration: none; font-size: 12px;">Development</a>,
+                            <a href="#" style="color: var(--wp-admin-primary); text-decoration: none; font-size: 12px;">Tutorials</a>
+                        </td>
+                        <td>
+                            <span style="font-size: 12px; color: var(--wp-admin-text-light);">database, mysql, optimization, performance</span>
+                        </td>
+                        <td style="text-align: center;">
+                            <a href="comments.html" style="color: var(--wp-admin-primary); text-decoration: none;">3</a>
+                        </td>
+                        <td>
+                            <div style="font-size: 13px;">2024/01/12</div>
+                            <div style="font-size: 12px; color: var(--wp-admin-text-light);">Pending Review</div>
+                        </td>
+                        <td><span class="wp-status pending">Pending</span></td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox" value="5"></td>
+                        <td>
+                            <div class="row-title">
+                                <a href="posts-new.html" style="font-weight: 600; color: var(--wp-admin-text); text-decoration: none;">Advanced CSS Grid Techniques</a>
+                            </div>
+                            <div class="row-actions">
+                                <a href="posts-new.html">Edit</a> |
+                                <a href="#" onclick="quickEdit(5)">Quick Edit</a> |
+                                <a href="#" class="delete">Trash</a> |
+                                <a href="#" target="_blank">View</a>
+                            </div>
+                        </td>
+                        <td><a href="users-list.html" style="color: var(--wp-admin-primary); text-decoration: none;">Jane Smith</a></td>
+                        <td>
+                            <a href="#" style="color: var(--wp-admin-primary); text-decoration: none; font-size: 12px;">Design</a>
+                        </td>
+                        <td>
+                            <span style="font-size: 12px; color: var(--wp-admin-text-light);">css, grid, layout, advanced</span>
+                        </td>
+                        <td style="text-align: center;">
+                            <a href="comments.html" style="color: var(--wp-admin-primary); text-decoration: none;">15</a>
+                        </td>
+                        <td>
+                            <div style="font-size: 13px;">2024/01/11</div>
+                            <div style="font-size: 12px; color: var(--wp-admin-text-light);">Published</div>
+                        </td>
+                        <td><span class="wp-status published">Published</span></td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox" value="6"></td>
+                        <td>
+                            <div class="row-title">
+                                <a href="posts-new.html" style="font-weight: 600; color: var(--wp-admin-text); text-decoration: none;">Internal Company Updates</a>
+                            </div>
+                            <div class="row-actions">
+                                <a href="posts-new.html">Edit</a> |
+                                <a href="#" onclick="quickEdit(6)">Quick Edit</a> |
+                                <a href="#" class="delete">Trash</a>
+                            </div>
+                        </td>
+                        <td><a href="users-list.html" style="color: var(--wp-admin-primary); text-decoration: none;">Admin</a></td>
+                        <td>
+                            <a href="#" style="color: var(--wp-admin-primary); text-decoration: none; font-size: 12px;">Company</a>
+                        </td>
+                        <td>
+                            <span style="font-size: 12px; color: var(--wp-admin-text-light);">internal, company, updates</span>
+                        </td>
+                        <td style="text-align: center;">—</td>
+                        <td>
+                            <div style="font-size: 13px;">2024/01/10</div>
+                            <div style="font-size: 12px; color: var(--wp-admin-text-light);">Private</div>
+                        </td>
+                        <td><span class="wp-status private">Private</span></td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox" value="7"></td>
+                        <td>
+                            <div class="row-title">
+                                <a href="posts-new.html" style="font-weight: 600; color: var(--wp-admin-text); text-decoration: none;">API Integration Best Practices</a>
+                            </div>
+                            <div class="row-actions">
+                                <a href="posts-new.html">Edit</a> |
+                                <a href="#" onclick="quickEdit(7)">Quick Edit</a> |
+                                <a href="#" class="delete">Trash</a> |
+                                <a href="#" target="_blank">View</a>
+                            </div>
+                        </td>
+                        <td><a href="users-list.html" style="color: var(--wp-admin-primary); text-decoration: none;">Mike Johnson</a></td>
+                        <td>
+                            <a href="#" style="color: var(--wp-admin-primary); text-decoration: none; font-size: 12px;">Development</a>,
+                            <a href="#" style="color: var(--wp-admin-primary); text-decoration: none; font-size: 12px;">Tutorials</a>
+                        </td>
+                        <td>
+                            <span style="font-size: 12px; color: var(--wp-admin-text-light);">api, integration, rest, json</span>
+                        </td>
+                        <td style="text-align: center;">
+                            <a href="comments.html" style="color: var(--wp-admin-primary); text-decoration: none;">7</a>
+                        </td>
+                        <td>
+                            <div style="font-size: 13px;">2024/01/09</div>
+                            <div style="font-size: 12px; color: var(--wp-admin-text-light);">Draft</div>
+                        </td>
+                        <td><span class="wp-status draft">Draft</span></td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox" value="8"></td>
+                        <td>
+                            <div class="row-title">
+                                <a href="posts-new.html" style="font-weight: 600; color: var(--wp-admin-text); text-decoration: none;">Security Best Practices for Web Applications</a>
+                            </div>
+                            <div class="row-actions">
+                                <a href="posts-new.html">Edit</a> |
+                                <a href="#" onclick="quickEdit(8)">Quick Edit</a> |
+                                <a href="#" class="delete">Trash</a> |
+                                <a href="#" target="_blank">View</a>
+                            </div>
+                        </td>
+                        <td><a href="users-list.html" style="color: var(--wp-admin-primary); text-decoration: none;">Sarah Wilson</a></td>
+                        <td>
+                            <a href="#" style="color: var(--wp-admin-primary); text-decoration: none; font-size: 12px;">Development</a>
+                        </td>
+                        <td>
+                            <span style="font-size: 12px; color: var(--wp-admin-text-light);">security, web, applications, best-practices</span>
+                        </td>
+                        <td style="text-align: center;">
+                            <a href="comments.html" style="color: var(--wp-admin-primary); text-decoration: none;">9</a>
+                        </td>
+                        <td>
+                            <div style="font-size: 13px;">2024/01/08</div>
+                            <div style="font-size: 12px; color: var(--wp-admin-text-light);">Pending Review</div>
+                        </td>
+                        <td><span class="wp-status pending">Pending</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Pagination -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 24px; padding: 16px; background: var(--wp-admin-content-panel-bg); border: 1px solid var(--wp-admin-border);">
+                <div style="color: var(--wp-admin-text-light); font-size: 13px;">
+                    Displaying 1–8 of 14 posts
+                </div>
+                <div style="display: flex; gap: 8px; align-items: center;">
+                    <button type="button" class="wp-button wp-button-small" disabled>« Previous</button>
+                    <button type="button" class="wp-button wp-button-small" style="background: var(--wp-admin-primary); color: white;">1</button>
+                    <button type="button" class="wp-button wp-button-small">2</button>
+                    <button type="button" class="wp-button wp-button-small">Next »</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Quick Edit Row Template (Hidden) -->
+    <tr id="quick-edit-template" style="display: none;">
+        <td colspan="8">
+            <div style="padding: 16px; background: #fffbf0; border: 1px solid #e6db55;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+                    <div>
+                        <label class="wp-form-label">Title</label>
+                        <input type="text" class="wp-form-input" value="">
+                    </div>
+                    <div>
+                        <label class="wp-form-label">Slug</label>
+                        <input type="text" class="wp-form-input" value="">
+                    </div>
+                    <div>
+                        <label class="wp-form-label">Status</label>
+                        <select class="wp-form-select">
+                            <option value="draft">Draft</option>
+                            <option value="pending">Pending Review</option>
+                            <option value="published">Published</option>
+                            <option value="private">Private</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 8px;">
+                    <button type="button" class="wp-button-primary wp-button-small">Update</button>
+                    <button type="button" class="wp-button wp-button-small" onclick="cancelQuickEdit()">Cancel</button>
+                </div>
+            </div>
+        </td>
+    </tr>
+
+    <script src="assets/js/admin.js"></script>
+    <script>
+        // Quick edit functionality
+        function quickEdit(postId) {
+            // Hide all other quick edit rows
+            cancelQuickEdit();
+            
+            // Find the row and insert quick edit after it
+            const row = document.querySelector(`input[value="${postId}"]`).closest('tr');
+            const quickEditRow = document.getElementById('quick-edit-template').cloneNode(true);
+            quickEditRow.id = `quick-edit-${postId}`;
+            quickEditRow.style.display = 'table-row';
+            
+            // Populate with current values
+            const title = row.querySelector('.row-title a').textContent;
+            quickEditRow.querySelector('input[type="text"]').value = title;
+            
+            // Insert after current row
+            row.parentNode.insertBefore(quickEditRow, row.nextSibling);
+            
+            // Focus the title field
+            quickEditRow.querySelector('input[type="text"]').focus();
+        }
+
+        function cancelQuickEdit() {
+            const quickEditRows = document.querySelectorAll('[id^="quick-edit-"]');
+            quickEditRows.forEach(row => row.remove());
+        }
+
+        // Filter functionality
+        document.addEventListener('change', function(e) {
+            if (e.target.classList.contains('wp-form-select')) {
+                // In a real implementation, this would filter the table
+                console.log('Filter changed:', e.target.value);
+            }
+        });
+
+        // Search functionality
+        document.querySelector('button:contains("Search Posts")') && 
+        document.querySelector('button').addEventListener('click', function() {
+            const searchTerm = this.previousElementSibling.value;
+            if (searchTerm) {
+                WPAdmin.showToast(`Searching for: "${searchTerm}". In a real implementation, this would filter the results.`, 'info');
+            }
+        });
+    </script>
+</body>
+</html>

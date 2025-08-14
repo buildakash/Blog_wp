@@ -1,0 +1,433 @@
+<!-- /admin/posts-new.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Post - WordPress Admin</title>
+    <link rel="stylesheet" href="assets/css/admin.css">
+    <script src="https://cdn.tiny.cloud/1/no-api-key/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
+</head>
+<body>
+    <div class="wp-admin">
+        <!-- Admin Bar -->
+        <div class="wp-admin-bar">
+            <div>
+                <a href="../">← Visit Site</a>
+            </div>
+            <div>
+                <span>Welcome, Admin</span>
+                <a href="#" style="margin-left: 16px;">Log Out</a>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <nav class="wp-admin-sidebar">
+            <div class="wp-admin-logo">
+                <a href="dashboard.html">WordPress</a>
+            </div>
+            <ul class="wp-admin-menu">
+                <li><a href="dashboard.html"><span class="dashicons">📊</span>Dashboard</a></li>
+                <li><a href="posts-list.html" class="active"><span class="dashicons">📝</span>Posts</a></li>
+                <li><a href="media-library.html"><span class="dashicons">🖼️</span>Media</a></li>
+                <li><a href="pages-list.html"><span class="dashicons">📄</span>Pages</a></li>
+                <li><a href="comments.html"><span class="dashicons">💬</span>Comments</a></li>
+                <li><a href="appearance-menus.html"><span class="dashicons">🎨</span>Appearance</a></li>
+                <li><a href="users-list.html"><span class="dashicons">👥</span>Users</a></li>
+                <li><a href="#"><span class="dashicons">🔧</span>Tools</a></li>
+                <li><a href="settings-general.html"><span class="dashicons">⚙️</span>Settings</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="wp-admin-content">
+            <div class="wp-breadcrumbs">
+                <a href="dashboard.html">Dashboard</a> / <a href="posts-list.html">Posts</a> / Add New
+            </div>
+
+            <header class="wp-admin-header">
+                <h1 class="wp-admin-title">Add New Post</h1>
+                <div class="wp-admin-actions">
+                    <a href="posts-list.html" class="wp-button">← Back to Posts</a>
+                    <button type="button" class="wp-button" onclick="previewPost()">Preview</button>
+                    <button type="submit" form="post-form" class="wp-button-primary">Publish</button>
+                </div>
+            </header>
+
+            <form id="post-form" action="#" method="post" enctype="multipart/form-data">
+                <div style="display: grid; grid-template-columns: 1fr 300px; gap: 24px; align-items: start;">
+                    <!-- Main Content Area -->
+                    <div>
+                        <!-- Title & Slug -->
+                        <div class="wp-panel">
+                            <div class="wp-panel-content">
+                                <div class="wp-form-field">
+                                    <input type="text" id="post-title" name="post_title" 
+                                           class="wp-form-input large" 
+                                           placeholder="Enter title here" 
+                                           value="Getting Started with WordPress Development"
+                                           required>
+                                </div>
+                                <div style="font-size: 13px; color: var(--wp-admin-text-light);">
+                                    Permalink: <strong>https://yoursite.com/</strong><span id="slug-display">getting-started-wordpress-development</span>
+                                    <button type="button" id="slug-edit" style="background: none; border: none; color: var(--wp-admin-primary); cursor: pointer; margin-left: 8px;">Edit</button>
+                                    <input type="text" id="post-slug" name="post_slug" value="getting-started-wordpress-development" style="display: none; border: none; border-bottom: 1px solid var(--wp-admin-primary); background: transparent; font-family: monospace;">
+                                    <button type="button" id="slug-save" style="display: none; background: none; border: none; color: var(--wp-admin-success); cursor: pointer; margin-left: 4px;">OK</button>
+                                    <button type="button" id="slug-cancel" style="display: none; background: none; border: none; color: var(--wp-admin-text-light); cursor: pointer; margin-left: 4px;">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Content Editor -->
+                        <div class="wp-panel">
+                            <div class="wp-panel-header" style="display: flex; justify-content: space-between; align-items: center;">
+                                <span>Content</span>
+                                <div class="editor-tabs">
+                                    <button type="button" class="active" data-editor="post-content">Visual</button>
+                                    <button type="button" data-editor="post-content">Text</button>
+                                </div>
+                            </div>
+                            <div class="wp-panel-content" style="padding: 0;">
+                                <textarea id="post-content" name="post_content">
+                                    <p>Welcome to the world of WordPress development! In this comprehensive guide, we'll cover everything you need to know to get started with creating amazing WordPress websites and applications.</p>
+                                    
+                                    <h2>What You'll Learn</h2>
+                                    <ul>
+                                        <li>Setting up a local development environment</li>
+                                        <li>Understanding WordPress file structure</li>
+                                        <li>Creating custom themes and plugins</li>
+                                        <li>Working with the WordPress database</li>
+                                        <li>Best practices for security and performance</li>
+                                    </ul>
+                                    
+                                    <h2>Prerequisites</h2>
+                                    <p>Before diving into WordPress development, you should have a basic understanding of:</p>
+                                    <ul>
+                                        <li>HTML and CSS</li>
+                                        <li>PHP programming language</li>
+                                        <li>MySQL database basics</li>
+                                        <li>JavaScript (helpful but not required)</li>
+                                    </ul>
+                                    
+                                    <blockquote>
+                                        <p>"WordPress powers more than 40% of all websites on the internet, making it one of the most valuable skills for web developers to master."</p>
+                                    </blockquote>
+                                    
+                                    <p>Let's begin this exciting journey into WordPress development!</p>
+                                </textarea>
+                            </div>
+                        </div>
+
+                        <!-- Excerpt -->
+                        <div class="wp-panel">
+                            <div class="wp-panel-header">Excerpt</div>
+                            <div class="wp-panel-content">
+                                <div class="wp-form-field">
+                                    <textarea name="post_excerpt" class="wp-form-textarea" rows="4" placeholder="Write an excerpt (optional)">A comprehensive beginner's guide to WordPress development covering environment setup, file structure, theme creation, and best practices.</textarea>
+                                    <p class="wp-form-help">Excerpts are optional hand-crafted summaries of your content that can be used in your theme.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Custom Fields -->
+                        <div class="wp-panel">
+                            <div class="wp-panel-header" style="display: flex; justify-content: space-between; align-items: center;">
+                                <span>Custom Fields</span>
+                                <button type="button" class="wp-button-small" onclick="addCustomField()">Add New</button>
+                            </div>
+                            <div class="wp-panel-content">
+                                <div id="custom-fields">
+                                    <div class="custom-field" style="display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; margin-bottom: 12px;">
+                                        <input type="text" name="custom_field_key[]" placeholder="Key" value="difficulty_level" class="wp-form-input">
+                                        <input type="text" name="custom_field_value[]" placeholder="Value" value="Beginner" class="wp-form-input">
+                                        <button type="button" class="wp-button-small" onclick="removeCustomField(this)" style="background: var(--wp-admin-error); color: white;">Remove</button>
+                                    </div>
+                                    <div class="custom-field" style="display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; margin-bottom: 12px;">
+                                        <input type="text" name="custom_field_key[]" placeholder="Key" value="reading_time" class="wp-form-input">
+                                        <input type="text" name="custom_field_value[]" placeholder="Value" value="15 minutes" class="wp-form-input">
+                                        <button type="button" class="wp-button-small" onclick="removeCustomField(this)" style="background: var(--wp-admin-error); color: white;">Remove</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sidebar -->
+                    <div>
+                        <!-- Publish Box -->
+                        <div class="wp-panel">
+                            <div class="wp-panel-header">Publish</div>
+                            <div class="wp-panel-content">
+                                <div class="wp-form-field">
+                                    <label class="wp-form-label">Status</label>
+                                    <select name="post_status" class="wp-form-select">
+                                        <option value="draft" selected>Draft</option>
+                                        <option value="pending">Pending Review</option>
+                                        <option value="published">Published</option>
+                                    </select>
+                                </div>
+
+                                <div class="wp-form-field">
+                                    <label class="wp-form-label">Visibility</label>
+                                    <div>
+                                        <label style="display: block; margin-bottom: 8px;">
+                                            <input type="radio" name="post_visibility" value="public" checked style="margin-right: 8px;">
+                                            Public
+                                        </label>
+                                        <label style="display: block; margin-bottom: 8px;">
+                                            <input type="radio" name="post_visibility" value="private" style="margin-right: 8px;">
+                                            Private
+                                        </label>
+                                        <label style="display: block; margin-bottom: 8px;">
+                                            <input type="radio" name="post_visibility" value="password" style="margin-right: 8px;">
+                                            Password Protected
+                                        </label>
+                                        <input type="password" name="post_password" placeholder="Enter password" class="wp-form-input" style="margin-top: 8px; display: none;">
+                                    </div>
+                                </div>
+
+                                <div class="wp-form-field">
+                                    <label class="wp-form-label">Publish Date</label>
+                                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                                        <input type="date" name="publish_date" class="wp-form-input" value="2024-01-15">
+                                        <input type="time" name="publish_time" class="wp-form-input" value="14:30">
+                                    </div>
+                                </div>
+
+                                <div class="wp-form-field">
+                                    <label style="display: flex; align-items: center;">
+                                        <input type="checkbox" name="sticky_post" value="1" style="margin-right: 8px;">
+                                        Stick this post to the front page
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Featured Image -->
+                        <div class="wp-panel">
+                            <div class="wp-panel-header">Featured Image</div>
+                            <div class="wp-panel-content">
+                                <div id="featured-image-display" style="margin-bottom: 16px; text-align: center; border: 2px dashed var(--wp-admin-border); padding: 32px;">
+                                    <img src="https://via.placeholder.com/300x200/0073aa/ffffff?text=WordPress+Guide" alt="Featured Image" style="max-width: 100%; height: auto;">
+                                </div>
+                                <div style="text-align: center;">
+                                    <button type="button" class="wp-button" data-action="open-media-modal">Change Featured Image</button>
+                                    <button type="button" class="wp-button" style="margin-left: 8px; color: var(--wp-admin-error);">Remove</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Categories -->
+                        <div class="wp-panel">
+                            <div class="wp-panel-header">Categories</div>
+                            <div class="wp-panel-content">
+                                <div class="wp-category-tree">
+                                    <ul>
+                                        <li>
+                                            <label>
+                                                <input type="checkbox" name="post_categories[]" value="1">
+                                                Uncategorized
+                                            </label>
+                                        </li>
+                                        <li>
+                                            <label>
+                                                <input type="checkbox" name="post_categories[]" value="2" checked>
+                                                Development
+                                            </label>
+                                            <ul class="children">
+                                                <li>
+                                                    <label>
+                                                        <input type="checkbox" name="post_categories[]" value="3" checked>
+                                                        WordPress
+                                                    </label>
+                                                </li>
+                                                <li>
+                                                    <label>
+                                                        <input type="checkbox" name="post_categories[]" value="4">
+                                                        JavaScript
+                                                    </label>
+                                                </li>
+                                                <li>
+                                                    <label>
+                                                        <input type="checkbox" name="post_categories[]" value="5">
+                                                        PHP
+                                                    </label>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                        <li>
+                                            <label>
+                                                <input type="checkbox" name="post_categories[]" value="6">
+                                                Design
+                                            </label>
+                                            <ul class="children">
+                                                <li>
+                                                    <label>
+                                                        <input type="checkbox" name="post_categories[]" value="7">
+                                                        UI/UX
+                                                    </label>
+                                                </li>
+                                                <li>
+                                                    <label>
+                                                        <input type="checkbox" name="post_categories[]" value="8">
+                                                        Graphics
+                                                    </label>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                        <li>
+                                            <label>
+                                                <input type="checkbox" name="post_categories[]" value="9">
+                                                Tutorials
+                                            </label>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div style="margin-top: 16px;">
+                                    <input type="text" placeholder="Add new category" class="wp-form-input" style="margin-bottom: 8px;">
+                                    <button type="button" class="wp-button wp-button-small" style="width: 100%;">Add New Category</button>
+                                </div>
+                                <input type="hidden" id="selected-categories" name="selected_categories" value="2,3">
+                            </div>
+                        </div>
+
+                        <!-- Tags -->
+                        <div class="wp-panel">
+                            <div class="wp-panel-header">Tags</div>
+                            <div class="wp-panel-content">
+                                <div class="wp-tag-input">
+                                    <span class="wp-tag">wordpress<span class="remove">×</span></span>
+                                    <span class="wp-tag">development<span class="remove">×</span></span>
+                                    <span class="wp-tag">tutorial<span class="remove">×</span></span>
+                                    <span class="wp-tag">beginner<span class="remove">×</span></span>
+                                    <input type="text" placeholder="Add tags...">
+                                    <input type="hidden" name="post_tags" value="wordpress,development,tutorial,beginner">
+                                </div>
+                                <p class="wp-form-help">Separate tags with commas or press Enter.</p>
+                            </div>
+                        </div>
+
+                        <!-- Discussion -->
+                        <div class="wp-panel">
+                            <div class="wp-panel-header">Discussion</div>
+                            <div class="wp-panel-content">
+                                <div class="wp-form-field">
+                                    <label style="display: flex; align-items: center; margin-bottom: 12px;">
+                                        <input type="checkbox" name="allow_comments" value="1" checked style="margin-right: 8px;">
+                                        Allow comments
+                                    </label>
+                                    <label style="display: flex; align-items: center;">
+                                        <input type="checkbox" name="allow_pingbacks" value="1" checked style="margin-right: 8px;">
+                                        Allow trackbacks and pingbacks
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Revisions -->
+                        <div class="wp-panel">
+                            <div class="wp-panel-header">Revisions</div>
+                            <div class="wp-panel-content">
+                                <p style="color: var(--wp-admin-text-light); font-style: italic; margin: 0;">
+                                    No revisions yet. Save your post to create the first revision.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </main>
+    </div>
+
+    <!-- Media Modal -->
+    <div id="media-modal" class="wp-modal-overlay" style="display: none;">
+        <div class="wp-modal" style="width: 80vw; max-width: 900px;">
+            <div class="wp-modal-header">
+                <h2 class="wp-modal-title">Select Featured Image</h2>
+                <button type="button" class="wp-modal-close" data-action="close-media-modal">×</button>
+            </div>
+            <div class="wp-modal-content">
+                <div style="margin-bottom: 16px;">
+                    <button type="button" class="wp-button">Upload Files</button>
+                    <button type="button" class="wp-button" style="margin-left: 8px;">Media Library</button>
+                </div>
+                <div class="wp-media-grid">
+                    <div class="wp-media-item selected">
+                        <img src="https://via.placeholder.com/150x100/0073aa/ffffff?text=WP+Guide" alt="">
+                        <div class="filename">wordpress-guide.jpg</div>
+                        <div class="filesize">125 KB</div>
+                    </div>
+                    <div class="wp-media-item">
+                        <img src="https://via.placeholder.com/150x100/46b450/ffffff?text=Tutorial" alt="">
+                        <div class="filename">tutorial-header.jpg</div>
+                        <div class="filesize">89 KB</div>
+                    </div>
+                    <div class="wp-media-item">
+                        <img src="https://via.placeholder.com/150x100/dc3232/ffffff?text=Code" alt="">
+                        <div class="filename">code-example.png</div>
+                        <div class="filesize">156 KB</div>
+                    </div>
+                    <div class="wp-media-item">
+                        <img src="https://via.placeholder.com/150x100/ffb900/ffffff?text=Design" alt="">
+                        <div class="filename">design-mockup.jpg</div>
+                        <div class="filesize">98 KB</div>
+                    </div>
+                </div>
+                <div style="margin-top: 24px; text-align: right;">
+                    <button type="button" class="wp-button" data-action="close-media-modal">Cancel</button>
+                    <button type="button" id="select-media" class="wp-button-primary" style="margin-left: 8px;">Select Featured Image</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/admin.js"></script>
+    <script>
+        // Custom field management
+        function addCustomField() {
+            const container = document.getElementById('custom-fields');
+            const fieldHtml = `
+                <div class="custom-field" style="display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; margin-bottom: 12px;">
+                    <input type="text" name="custom_field_key[]" placeholder="Key" class="wp-form-input">
+                    <input type="text" name="custom_field_value[]" placeholder="Value" class="wp-form-input">
+                    <button type="button" class="wp-button-small" onclick="removeCustomField(this)" style="background: var(--wp-admin-error); color: white;">Remove</button>
+                </div>
+            `;
+            container.insertAdjacentHTML('beforeend', fieldHtml);
+        }
+
+        function removeCustomField(button) {
+            button.closest('.custom-field').remove();
+        }
+
+        // Preview function
+        function previewPost() {
+            WPAdmin.showToast('Preview functionality would open post preview in new window.', 'info');
+        }
+
+        // Password visibility toggle
+        document.addEventListener('change', function(e) {
+            if (e.target.name === 'post_visibility') {
+                const passwordField = document.querySelector('input[name="post_password"]');
+                if (e.target.value === 'password') {
+                    passwordField.style.display = 'block';
+                } else {
+                    passwordField.style.display = 'none';
+                }
+            }
+        });
+
+        // Form submission
+        document.getElementById('post-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get TinyMCE content
+            if (typeof tinymce !== 'undefined' && tinymce.get('post-content')) {
+                tinymce.get('post-content').save();
+            }
+            
+            WPAdmin.showToast('Post saved successfully! In a real implementation, this would submit to your PHP backend.', 'success');
+        });
+    </script>
+</body>
+</html>

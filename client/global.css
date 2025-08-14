@@ -1,0 +1,186 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /**
+   * WordPress wp-admin inspired theme
+   * tailwind.config.ts expects the following color variables to be expressed as HSL values.
+   * Classic WordPress colors: dark sidebar (#23282d), admin bar (#32373c), blue (#0073aa)
+  */
+  :root {
+    /* Main content area - light background like WordPress */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 20%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 20%;
+
+    /* WordPress blue for primary actions */
+    --primary: 200 100% 33.3%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Light gray for secondary elements */
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 20%;
+
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+
+    --accent: 200 100% 95%;
+    --accent-foreground: 200 100% 33.3%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 89.8%;
+    --input: 0 0% 100%;
+    --ring: 200 100% 33.3%;
+
+    --radius: 0.25rem;
+
+    /* WordPress classic dark sidebar colors */
+    --sidebar-background: 210 11% 15%;
+    --sidebar-foreground: 0 0% 80%;
+    --sidebar-primary: 200 100% 33.3%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 11% 19%;
+    --sidebar-accent-foreground: 0 0% 90%;
+    --sidebar-border: 210 11% 19%;
+    --sidebar-ring: 200 100% 33.3%;
+
+    /* Admin bar color */
+    --admin-bar: 210 11% 19%;
+    --admin-bar-foreground: 0 0% 80%;
+
+    /* WordPress status colors */
+    --wp-green: 120 40% 40%;
+    --wp-orange: 35 85% 50%;
+    --wp-red: 0 85% 50%;
+    --wp-yellow: 54 100% 50%;
+  }
+
+  .dark {
+    /* Dark content area */
+    --background: 210 11% 13%;
+    --foreground: 0 0% 95%;
+
+    --card: 210 11% 15%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 210 11% 15%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 200 100% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 11% 19%;
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 210 11% 19%;
+    --muted-foreground: 0 0% 65%;
+
+    --accent: 210 11% 19%;
+    --accent-foreground: 0 0% 95%;
+
+    --destructive: 0 85% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 11% 19%;
+    --input: 210 11% 19%;
+    --ring: 200 100% 50%;
+
+    /* Even darker sidebar in dark mode */
+    --sidebar-background: 210 11% 10%;
+    --sidebar-foreground: 0 0% 80%;
+    --sidebar-primary: 200 100% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 11% 15%;
+    --sidebar-accent-foreground: 0 0% 90%;
+    --sidebar-border: 210 11% 15%;
+    --sidebar-ring: 200 100% 50%;
+
+    --admin-bar: 210 11% 8%;
+    --admin-bar-foreground: 0 0% 80%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  /* WordPress-style admin components */
+  .wp-admin-layout {
+    @apply min-h-screen bg-background;
+  }
+
+  .wp-sidebar {
+    @apply bg-sidebar text-sidebar-foreground border-sidebar-border;
+  }
+
+  .wp-admin-bar {
+    @apply bg-sidebar text-sidebar-foreground border-b border-sidebar-border;
+  }
+
+  .wp-content-area {
+    @apply bg-background text-foreground;
+  }
+
+  .wp-card {
+    @apply bg-card border border-border rounded-sm shadow-sm;
+  }
+
+  .wp-button-primary {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90 px-4 py-2 rounded-sm text-sm font-medium;
+  }
+
+  .wp-button-secondary {
+    @apply bg-secondary text-secondary-foreground hover:bg-secondary/80 border border-border px-4 py-2 rounded-sm text-sm font-medium;
+  }
+
+  .wp-input {
+    @apply bg-input border border-border rounded-sm px-3 py-2 text-sm focus:ring-2 focus:ring-ring focus:border-transparent;
+  }
+
+  .wp-table {
+    @apply w-full border-collapse bg-card;
+  }
+
+  .wp-table th {
+    @apply bg-muted border-b border-border px-4 py-3 text-left text-sm font-medium text-muted-foreground;
+  }
+
+  .wp-table td {
+    @apply border-b border-border px-4 py-3 text-sm;
+  }
+
+  .wp-table tr:hover {
+    @apply bg-muted/50;
+  }
+
+  .wp-status-published {
+    @apply text-green-600 dark:text-green-400;
+  }
+
+  .wp-status-draft {
+    @apply text-orange-600 dark:text-orange-400;
+  }
+
+  .wp-status-pending {
+    @apply text-blue-600 dark:text-blue-400;
+  }
+
+  .wp-status-private {
+    @apply text-red-600 dark:text-red-400;
+  }
+}

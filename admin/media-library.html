@@ -1,0 +1,438 @@
+<!-- /admin/media-library.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Library - WordPress Admin</title>
+    <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+    <div class="wp-admin">
+        <!-- Admin Bar -->
+        <div class="wp-admin-bar">
+            <div>
+                <a href="../">← Visit Site</a>
+            </div>
+            <div>
+                <span>Welcome, Admin</span>
+                <a href="#" style="margin-left: 16px;">Log Out</a>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <nav class="wp-admin-sidebar">
+            <div class="wp-admin-logo">
+                <a href="dashboard.html">WordPress</a>
+            </div>
+            <ul class="wp-admin-menu">
+                <li><a href="dashboard.html"><span class="dashicons">📊</span>Dashboard</a></li>
+                <li><a href="posts-list.html"><span class="dashicons">📝</span>Posts</a></li>
+                <li><a href="media-library.html" class="active"><span class="dashicons">🖼️</span>Media</a></li>
+                <li><a href="pages-list.html"><span class="dashicons">📄</span>Pages</a></li>
+                <li><a href="comments.html"><span class="dashicons">💬</span>Comments</a></li>
+                <li><a href="appearance-menus.html"><span class="dashicons">🎨</span>Appearance</a></li>
+                <li><a href="users-list.html"><span class="dashicons">👥</span>Users</a></li>
+                <li><a href="#"><span class="dashicons">🔧</span>Tools</a></li>
+                <li><a href="settings-general.html"><span class="dashicons">⚙️</span>Settings</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="wp-admin-content">
+            <div class="wp-breadcrumbs">
+                <a href="dashboard.html">Dashboard</a> / Media Library
+            </div>
+
+            <header class="wp-admin-header">
+                <h1 class="wp-admin-title">Media Library</h1>
+                <div class="wp-admin-actions">
+                    <a href="media-upload.html" class="wp-button-primary">Add New Media</a>
+                </div>
+            </header>
+
+            <!-- Filter Bar -->
+            <div class="wp-filter-bar">
+                <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+                    <!-- Bulk Actions -->
+                    <select id="bulk-action" class="wp-form-select">
+                        <option value="">Bulk Actions</option>
+                        <option value="delete">Delete Permanently</option>
+                    </select>
+                    <button type="button" id="apply-bulk-action" class="wp-button" disabled>Apply</button>
+
+                    <!-- Media Type Filter -->
+                    <select class="wp-form-select">
+                        <option value="">All Media Items</option>
+                        <option value="image">Images (18)</option>
+                        <option value="video">Videos (3)</option>
+                        <option value="audio">Audio (2)</option>
+                        <option value="document">Documents (5)</option>
+                    </select>
+
+                    <!-- Date Filter -->
+                    <select class="wp-form-select">
+                        <option value="">All Dates</option>
+                        <option value="2024-01">January 2024</option>
+                        <option value="2023-12">December 2023</option>
+                        <option value="2023-11">November 2023</option>
+                    </select>
+
+                    <!-- View Toggle -->
+                    <div style="display: flex; border: 1px solid var(--wp-admin-border); border-radius: 3px;">
+                        <button type="button" id="grid-view" class="wp-button" style="border: none; border-radius: 3px 0 0 3px; background: var(--wp-admin-primary); color: white;">Grid</button>
+                        <button type="button" id="list-view" class="wp-button" style="border: none; border-radius: 0 3px 3px 0; margin-left: -1px;">List</button>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 8px; align-items: center;">
+                    <!-- Search -->
+                    <input type="search" placeholder="Search media..." class="wp-form-input" style="min-width: 200px;">
+                    <button type="button" class="wp-button">Search Media</button>
+                </div>
+            </div>
+
+            <!-- Media Count -->
+            <div style="margin-bottom: 16px; color: var(--wp-admin-text-light); font-size: 13px;">
+                28 items found
+            </div>
+
+            <!-- Grid View (Default) -->
+            <div id="media-grid-view" class="wp-media-grid">
+                <!-- Image Items -->
+                <div class="wp-media-item" data-id="1" data-type="image">
+                    <input type="checkbox" value="1" style="position: absolute; top: 8px; left: 8px; z-index: 2;">
+                    <img src="https://via.placeholder.com/200x150/0073aa/ffffff?text=WordPress+Hero" alt="WordPress Hero Image" style="width: 100%; height: 120px; object-fit: cover;">
+                    <div class="filename">wordpress-hero.jpg</div>
+                    <div class="filesize">156 KB • 1200×800</div>
+                    <div style="font-size: 11px; color: var(--wp-admin-text-light); margin-top: 4px;">Jan 15, 2024</div>
+                </div>
+
+                <div class="wp-media-item" data-id="2" data-type="image">
+                    <input type="checkbox" value="2" style="position: absolute; top: 8px; left: 8px; z-index: 2;">
+                    <img src="https://via.placeholder.com/200x150/46b450/ffffff?text=Tutorial+Cover" alt="Tutorial Cover" style="width: 100%; height: 120px; object-fit: cover;">
+                    <div class="filename">tutorial-cover.jpg</div>
+                    <div class="filesize">98 KB • 800×600</div>
+                    <div style="font-size: 11px; color: var(--wp-admin-text-light); margin-top: 4px;">Jan 14, 2024</div>
+                </div>
+
+                <div class="wp-media-item" data-id="3" data-type="image">
+                    <input type="checkbox" value="3" style="position: absolute; top: 8px; left: 8px; z-index: 2;">
+                    <img src="https://via.placeholder.com/200x150/dc3232/ffffff?text=Code+Example" alt="Code Example" style="width: 100%; height: 120px; object-fit: cover;">
+                    <div class="filename">code-example.png</div>
+                    <div class="filesize">234 KB • 1024×768</div>
+                    <div style="font-size: 11px; color: var(--wp-admin-text-light); margin-top: 4px;">Jan 13, 2024</div>
+                </div>
+
+                <div class="wp-media-item" data-id="4" data-type="image">
+                    <input type="checkbox" value="4" style="position: absolute; top: 8px; left: 8px; z-index: 2;">
+                    <img src="https://via.placeholder.com/200x150/ffb900/ffffff?text=CSS+Grid" alt="CSS Grid Demo" style="width: 100%; height: 120px; object-fit: cover;">
+                    <div class="filename">css-grid-demo.jpg</div>
+                    <div class="filesize">187 KB • 1000×750</div>
+                    <div style="font-size: 11px; color: var(--wp-admin-text-light); margin-top: 4px;">Jan 12, 2024</div>
+                </div>
+
+                <div class="wp-media-item" data-id="5" data-type="image">
+                    <input type="checkbox" value="5" style="position: absolute; top: 8px; left: 8px; z-index: 2;">
+                    <img src="https://via.placeholder.com/200x150/9b59b6/ffffff?text=JavaScript" alt="JavaScript Guide" style="width: 100%; height: 120px; object-fit: cover;">
+                    <div class="filename">javascript-guide.png</div>
+                    <div class="filesize">145 KB • 900×600</div>
+                    <div style="font-size: 11px; color: var(--wp-admin-text-light); margin-top: 4px;">Jan 11, 2024</div>
+                </div>
+
+                <div class="wp-media-item" data-id="6" data-type="image">
+                    <input type="checkbox" value="6" style="position: absolute; top: 8px; left: 8px; z-index: 2;">
+                    <img src="https://via.placeholder.com/200x150/34495e/ffffff?text=Database" alt="Database Schema" style="width: 100%; height: 120px; object-fit: cover;">
+                    <div class="filename">database-schema.jpg</div>
+                    <div class="filesize">203 KB • 1100×800</div>
+                    <div style="font-size: 11px; color: var(--wp-admin-text-light); margin-top: 4px;">Jan 10, 2024</div>
+                </div>
+
+                <!-- Video Item -->
+                <div class="wp-media-item" data-id="7" data-type="video">
+                    <input type="checkbox" value="7" style="position: absolute; top: 8px; left: 8px; z-index: 2;">
+                    <div style="width: 100%; height: 120px; background: #000; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px;">
+                        ▶️
+                    </div>
+                    <div class="filename">tutorial-intro.mp4</div>
+                    <div class="filesize">15.2 MB • 1920×1080</div>
+                    <div style="font-size: 11px; color: var(--wp-admin-text-light); margin-top: 4px;">Jan 09, 2024</div>
+                </div>
+
+                <!-- Document Items -->
+                <div class="wp-media-item" data-id="8" data-type="document">
+                    <input type="checkbox" value="8" style="position: absolute; top: 8px; left: 8px; z-index: 2;">
+                    <div style="width: 100%; height: 120px; background: #e74c3c; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px;">
+                        📄
+                    </div>
+                    <div class="filename">development-guide.pdf</div>
+                    <div class="filesize">2.1 MB</div>
+                    <div style="font-size: 11px; color: var(--wp-admin-text-light); margin-top: 4px;">Jan 08, 2024</div>
+                </div>
+
+                <!-- More items... -->
+                <div class="wp-media-item" data-id="9" data-type="image">
+                    <input type="checkbox" value="9" style="position: absolute; top: 8px; left: 8px; z-index: 2;">
+                    <img src="https://via.placeholder.com/200x150/1abc9c/ffffff?text=API+Guide" alt="API Guide" style="width: 100%; height: 120px; object-fit: cover;">
+                    <div class="filename">api-integration.jpg</div>
+                    <div class="filesize">167 KB • 800×600</div>
+                    <div style="font-size: 11px; color: var(--wp-admin-text-light); margin-top: 4px;">Jan 07, 2024</div>
+                </div>
+
+                <div class="wp-media-item" data-id="10" data-type="image">
+                    <input type="checkbox" value="10" style="position: absolute; top: 8px; left: 8px; z-index: 2;">
+                    <img src="https://via.placeholder.com/200x150/e67e22/ffffff?text=Security" alt="Security Guide" style="width: 100%; height: 120px; object-fit: cover;">
+                    <div class="filename">security-practices.png</div>
+                    <div class="filesize">189 KB • 1000×700</div>
+                    <div style="font-size: 11px; color: var(--wp-admin-text-light); margin-top: 4px;">Jan 06, 2024</div>
+                </div>
+
+                <div class="wp-media-item" data-id="11" data-type="audio">
+                    <input type="checkbox" value="11" style="position: absolute; top: 8px; left: 8px; z-index: 2;">
+                    <div style="width: 100%; height: 120px; background: #2ecc71; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px;">
+                        🎵
+                    </div>
+                    <div class="filename">podcast-intro.mp3</div>
+                    <div class="filesize">5.8 MB • 3:24</div>
+                    <div style="font-size: 11px; color: var(--wp-admin-text-light); margin-top: 4px;">Jan 05, 2024</div>
+                </div>
+
+                <div class="wp-media-item" data-id="12" data-type="image">
+                    <input type="checkbox" value="12" style="position: absolute; top: 8px; left: 8px; z-index: 2;">
+                    <img src="https://via.placeholder.com/200x150/8e44ad/ffffff?text=Mobile+Design" alt="Mobile Design" style="width: 100%; height: 120px; object-fit: cover;">
+                    <div class="filename">mobile-design.jpg</div>
+                    <div class="filesize">142 KB • 750×1334</div>
+                    <div style="font-size: 11px; color: var(--wp-admin-text-light); margin-top: 4px;">Jan 04, 2024</div>
+                </div>
+            </div>
+
+            <!-- List View (Hidden by default) -->
+            <div id="media-list-view" style="display: none;">
+                <table class="wp-list-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 40px;">
+                                <input type="checkbox" id="select-all-list">
+                            </th>
+                            <th style="width: 80px;">Preview</th>
+                            <th class="sortable">File Name</th>
+                            <th class="sortable" style="width: 120px;">File Type</th>
+                            <th class="sortable" style="width: 100px;">File Size</th>
+                            <th style="width: 140px;">Dimensions</th>
+                            <th class="sortable" style="width: 120px;">Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><input type="checkbox" value="1"></td>
+                            <td>
+                                <img src="https://via.placeholder.com/60x45/0073aa/ffffff?text=WP" alt="" style="width: 60px; height: 45px; object-fit: cover; border: 1px solid var(--wp-admin-border);">
+                            </td>
+                            <td>
+                                <div class="row-title">
+                                    <a href="#" onclick="showMediaDetail(1)" style="font-weight: 600; color: var(--wp-admin-text); text-decoration: none;">wordpress-hero.jpg</a>
+                                </div>
+                                <div class="row-actions">
+                                    <a href="#" onclick="showMediaDetail(1)">Edit</a> |
+                                    <a href="#" class="delete">Delete Permanently</a> |
+                                    <a href="#" target="_blank">View</a>
+                                </div>
+                            </td>
+                            <td>JPEG Image</td>
+                            <td>156 KB</td>
+                            <td>1200 × 800</td>
+                            <td>2024/01/15</td>
+                        </tr>
+                        <!-- More rows would go here... -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 24px; padding: 16px; background: var(--wp-admin-content-panel-bg); border: 1px solid var(--wp-admin-border);">
+                <div style="color: var(--wp-admin-text-light); font-size: 13px;">
+                    Displaying 1–12 of 28 items
+                </div>
+                <div style="display: flex; gap: 8px; align-items: center;">
+                    <button type="button" class="wp-button wp-button-small" disabled>« Previous</button>
+                    <button type="button" class="wp-button wp-button-small" style="background: var(--wp-admin-primary); color: white;">1</button>
+                    <button type="button" class="wp-button wp-button-small">2</button>
+                    <button type="button" class="wp-button wp-button-small">3</button>
+                    <button type="button" class="wp-button wp-button-small">Next »</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Media Detail Modal -->
+    <div id="media-detail-modal" class="wp-modal-overlay" style="display: none;">
+        <div class="wp-modal" style="width: 80vw; max-width: 800px;">
+            <div class="wp-modal-header">
+                <h2 class="wp-modal-title">Media Details</h2>
+                <button type="button" class="wp-modal-close" onclick="closeMediaDetail()">×</button>
+            </div>
+            <div class="wp-modal-content">
+                <div style="display: grid; grid-template-columns: 1fr 300px; gap: 24px;">
+                    <!-- Media Preview -->
+                    <div>
+                        <div style="text-align: center; margin-bottom: 16px;">
+                            <img id="detail-preview" src="" alt="" style="max-width: 100%; height: auto; border: 1px solid var(--wp-admin-border);">
+                        </div>
+                        <div style="text-align: center;">
+                            <a href="#" target="_blank" class="wp-button">View Original</a>
+                            <button type="button" class="wp-button" style="margin-left: 8px;">Copy URL</button>
+                        </div>
+                    </div>
+
+                    <!-- Media Details Form -->
+                    <div>
+                        <form>
+                            <div class="wp-form-field">
+                                <label class="wp-form-label">Title</label>
+                                <input type="text" id="detail-title" class="wp-form-input" value="">
+                            </div>
+
+                            <div class="wp-form-field">
+                                <label class="wp-form-label">Alt Text</label>
+                                <input type="text" id="detail-alt" class="wp-form-input" value="" placeholder="Describe the purpose of the image">
+                                <div class="wp-form-help">Alt text is used by screen readers and search engines.</div>
+                            </div>
+
+                            <div class="wp-form-field">
+                                <label class="wp-form-label">Caption</label>
+                                <textarea id="detail-caption" class="wp-form-textarea" rows="3" placeholder="Optional caption text"></textarea>
+                            </div>
+
+                            <div class="wp-form-field">
+                                <label class="wp-form-label">Description</label>
+                                <textarea id="detail-description" class="wp-form-textarea" rows="4" placeholder="Optional description"></textarea>
+                            </div>
+
+                            <!-- File Details (Read-only) -->
+                            <div style="background: #f9f9f9; padding: 16px; margin: 16px 0; border-radius: 3px;">
+                                <h4 style="margin: 0 0 12px; font-size: 14px;">File Details</h4>
+                                <div style="font-size: 13px; line-height: 1.6;">
+                                    <div><strong>File name:</strong> <span id="detail-filename"></span></div>
+                                    <div><strong>File type:</strong> <span id="detail-filetype"></span></div>
+                                    <div><strong>File size:</strong> <span id="detail-filesize"></span></div>
+                                    <div><strong>Dimensions:</strong> <span id="detail-dimensions"></span></div>
+                                    <div><strong>Uploaded:</strong> <span id="detail-uploaded"></span></div>
+                                </div>
+                            </div>
+
+                            <div style="display: flex; gap: 8px; justify-content: flex-end;">
+                                <button type="button" class="wp-button" onclick="closeMediaDetail()">Cancel</button>
+                                <button type="button" class="wp-button-primary">Update Media</button>
+                                <button type="button" class="wp-button" style="background: var(--wp-admin-error); color: white; margin-left: 8px;">Delete Permanently</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/admin.js"></script>
+    <script>
+        // View toggle functionality
+        document.getElementById('grid-view').addEventListener('click', function() {
+            document.getElementById('media-grid-view').style.display = 'grid';
+            document.getElementById('media-list-view').style.display = 'none';
+            this.style.background = 'var(--wp-admin-primary)';
+            this.style.color = 'white';
+            document.getElementById('list-view').style.background = '';
+            document.getElementById('list-view').style.color = '';
+        });
+
+        document.getElementById('list-view').addEventListener('click', function() {
+            document.getElementById('media-grid-view').style.display = 'none';
+            document.getElementById('media-list-view').style.display = 'block';
+            this.style.background = 'var(--wp-admin-primary)';
+            this.style.color = 'white';
+            document.getElementById('grid-view').style.background = '';
+            document.getElementById('grid-view').style.color = '';
+        });
+
+        // Media detail modal
+        function showMediaDetail(mediaId) {
+            const modal = document.getElementById('media-detail-modal');
+            const mediaItem = document.querySelector(`[data-id="${mediaId}"]`);
+            
+            if (mediaItem) {
+                const img = mediaItem.querySelector('img');
+                const filename = mediaItem.querySelector('.filename').textContent;
+                const filesize = mediaItem.querySelector('.filesize').textContent;
+                
+                // Populate modal
+                document.getElementById('detail-preview').src = img ? img.src : '';
+                document.getElementById('detail-title').value = filename.replace(/\.[^/.]+$/, "");
+                document.getElementById('detail-filename').textContent = filename;
+                document.getElementById('detail-filesize').textContent = filesize.split(' • ')[0];
+                document.getElementById('detail-dimensions').textContent = filesize.includes('×') ? filesize.split(' • ')[1] : 'N/A';
+                document.getElementById('detail-uploaded').textContent = mediaItem.querySelector('div:last-child').textContent;
+                
+                modal.style.display = 'flex';
+            }
+        }
+
+        function closeMediaDetail() {
+            document.getElementById('media-detail-modal').style.display = 'none';
+        }
+
+        // Close modal when clicking overlay
+        document.getElementById('media-detail-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeMediaDetail();
+            }
+        });
+
+        // Select all functionality for grid view
+        document.getElementById('select-all') && document.getElementById('select-all').addEventListener('change', function() {
+            const checkboxes = document.querySelectorAll('.wp-media-item input[type="checkbox"]');
+            checkboxes.forEach(cb => cb.checked = this.checked);
+            updateBulkActionButton();
+        });
+
+        // Individual checkbox handling
+        document.addEventListener('change', function(e) {
+            if (e.target.type === 'checkbox' && e.target.closest('.wp-media-item')) {
+                updateBulkActionButton();
+            }
+        });
+
+        function updateBulkActionButton() {
+            const checkedBoxes = document.querySelectorAll('.wp-media-item input[type="checkbox"]:checked');
+            const applyButton = document.getElementById('apply-bulk-action');
+            if (applyButton) {
+                applyButton.disabled = checkedBoxes.length === 0;
+            }
+        }
+
+        // Bulk action application
+        document.getElementById('apply-bulk-action') && document.getElementById('apply-bulk-action').addEventListener('click', function() {
+            const action = document.getElementById('bulk-action').value;
+            const checkedBoxes = document.querySelectorAll('.wp-media-item input[type="checkbox"]:checked');
+            
+            if (checkedBoxes.length === 0) {
+                WPAdmin.showToast('Please select items to perform bulk action.', 'warning');
+                return;
+            }
+            
+            if (!action) {
+                WPAdmin.showToast('Please select a bulk action.', 'warning');
+                return;
+            }
+            
+            WPAdmin.showToast(`Bulk action "${action}" applied to ${checkedBoxes.length} items.`, 'success');
+        });
+
+        // Copy URL functionality
+        document.addEventListener('click', function(e) {
+            if (e.target.textContent === 'Copy URL') {
+                e.preventDefault();
+                WPAdmin.showToast('Media URL copied to clipboard!', 'success');
+            }
+        });
+    </script>
+</body>
+</html>
